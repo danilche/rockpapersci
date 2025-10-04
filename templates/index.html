@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock, Paper, Scissors</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#4f46e5',
+                        'primary-dark': '#4338ca',
+                        'secondary': '#facc15',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for hover/focus states */
+        .game-button {
+            transition: all 0.2s;
+        }
+        .game-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4 font-sans">
+
+    <div class="w-full max-w-lg bg-white shadow-2xl rounded-xl p-8 sm:p-10 border border-gray-100">
+
+        <h1 class="text-4xl font-extrabold text-center text-gray-900 mb-6">Rock, Paper, Scissors! 🤘</h1>
+        <p class="text-center text-gray-500 mb-8">Make your choice to play against the computer.</p>
+
+        <!-- Form for User Input -->
+        <form method="POST" action="/" class="flex justify-center space-x-4 mb-10">
+            <button type="submit" name="choice" value="rock" 
+                    class="game-button flex-1 px-4 py-3 bg-primary text-white font-semibold rounded-lg shadow-lg hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/50 text-xl">
+                👊 Rock
+            </button>
+            <button type="submit" name="choice" value="paper" 
+                    class="game-button flex-1 px-4 py-3 bg-secondary text-gray-900 font-semibold rounded-lg shadow-lg hover:bg-secondary/80 focus:outline-none focus:ring-4 focus:ring-secondary/50 text-xl">
+                ✋ Paper
+            </button>
+            <button type="submit" name="choice" value="scissors" 
+                    class="game-button flex-1 px-4 py-3 bg-red-500 text-white font-semibold rounded-lg shadow-lg hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-red-500/50 text-xl">
+                ✂️ Scissors
+            </button>
+        </form>
+
+        <!-- Results Display Area -->
+        {% if result %}
+        <div class="mt-8 p-6 bg-gray-100 rounded-lg border border-gray-200">
+            <h2 class="text-2xl font-bold text-center mb-4 
+                {% if 'You win' in result %}text-green-600 
+                {% elif 'Computer wins' in result %}text-red-600 
+                {% else %}text-blue-600{% endif %}">
+                {{ result }}
+            </h2>
+
+            <div class="flex justify-around text-center mt-4">
+                <div class="w-1/2">
+                    <p class="text-sm font-medium text-gray-500">Your Choice:</p>
+                    <p class="text-3xl font-extrabold text-gray-800 capitalize mt-1">{{ user_choice }}</p>
+                </div>
+                <div class="w-1/2">
+                    <p class="text-sm font-medium text-gray-500">Computer Choice:</p>
+                    <p class="text-3xl font-extrabold text-gray-800 capitalize mt-1">{{ computer_choice }}</p>
+                </div>
+            </div>
+            
+            <a href="/" class="block w-full text-center mt-6 text-primary hover:text-primary-dark font-medium">
+                Play Again
+            </a>
+        </div>
+        {% else %}
+        <div class="mt-8 p-6 bg-yellow-50 rounded-lg border border-yellow-200 text-center">
+            <p class="text-yellow-700 font-medium">No moves played yet. Click a button to begin!</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
